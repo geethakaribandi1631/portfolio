@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geetha | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    color:white;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:15px 20px;
+    background:rgba(0,0,0,0.45);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+nav h2{
+    color:cyan;
+    font-size:20px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-size:14px;
+}
+
+nav ul li a.active,
+nav ul li a:hover{
+    color:cyan;
+}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    font-size:24px;
+    cursor:pointer;
+    color:white;
+}
+
+/* HERO */
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding-top:80px;
+}
+
+.hero-box{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+    align-items:center;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(0,255,255,0.2);
+    max-width:900px;
+}
+
+.hero img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid cyan;
+}
+
+.hero h1{
+    font-size:28px;
+}
+
+.hero span{
+    color:cyan;
+}
+
+.hero p{
+    margin:10px 0;
+    opacity:0.9;
+    font-size:14px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 20px;
+    border-radius:25px;
+    background:cyan;
+    color:#000;
+    text-decoration:none;
+    font-weight:500;
+    font-size:14px;
+}
+
+/* SECTION */
+section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+section h2{
+    font-size:28px;
+    margin-bottom:30px;
+    color:cyan;
+}
+
+/* SKILLS */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:20px;
+}
+
+.skill{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:20px;
+    font-size:14px;
+}
+
+/* PROJECTS */
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.project-card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px cyan;
+}
+
+.project-card h3{
+    color:cyan;
+    font-size:16px;
+}
+
+/* MODAL */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    padding:10px;
+}
+
+.modal-content{
+    background:#111;
+    padding:20px;
+    border-radius:20px;
+    max-width:450px;
+    width:100%;
+}
+
+.modal-content h2{
+    color:cyan;
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+.modal-content ul{
+    margin:10px 0;
+    padding-left:20px;
+    text-align:left;
+    font-size:14px;
+}
+
+.close{
+    float:right;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* CONTACT */
+.contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+}
+
+.contact a{
+    color:cyan;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.contact i{
+    margin-right:8px;
+}
+
+footer{
+    padding:15px;
+    text-align:center;
+    opacity:0.6;
+    font-size:12px;
+}
+
+/* MEDIA QUERIES */
+@media(max-width:768px){
+    nav ul{
+        position:fixed;
+        top:60px;
+        right:-100%;
+        width:200px;
+        height:calc(100vh - 60px);
+        background:rgba(0,0,0,0.95);
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+        transition:0.3s;
+        z-index:1000;
+    }
+
+    nav ul.show{
+        right:0;
+    }
+
+    .hamburger{
+        display:block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h2>Geetha</h2>
+    <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    <ul id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-box">
+        <img src="myphoto.jpg" alt="Geetha">
+        <div>
+            <h1>Hi, I'm <span>Geetha</span></h1>
+            <p>B.Tech CSE Student | Web Developer | ML Enthusiast</p>
+            <a href="resume.pdf" class="btn" download>Download Resume</a>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+        <div class="skill">HTML & CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Machine Learning</div>
+        <div class="skill">OpenCV</div>
+        <div class="skill">UI Design</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+        <div class="project-card" onclick="openModal('birthday')"><h3>🎂 Birthday Card Website</h3></div>
+        <div class="project-card" onclick="openModal('parking')"><h3>🚗 Smart Car Parking Detection</h3></div>
+        <div class="project-card" onclick="openModal('agri')"><h3>🌾 SmartAgriSense</h3></div>
+        <div class="project-card" onclick="openModal('stroke')"><h3>🧠 Heart Stroke Prediction</h3></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+    <div class="contact-links">
+        <a href="mailto:geethakaribandi2328@gmail.com">
+            <i class="fas fa-envelope"></i>Email
+        </a>
+        <a href="https://www.linkedin.com/in/geethakaribandi" target="_blank">
+            <i class="fab fa-linkedin"></i>LinkedIn
+        </a>
+        <a href="https://github.com/geethakaribandi1631" target="_blank">
+            <i class="fab fa-github"></i>GitHub
+        </a>
+    </div>
+</section>
+
+<footer>© 2026 Geetha | Portfolio</footer>
+
+<!-- MODALS -->
+<div class="modal" id="birthday">
+<div class="modal-content">
+<span class="close" onclick="closeModal('birthday')">&times;</span>
+<h2>🎂 Birthday Card Website</h2>
+<ul>
+<li>Animated greeting UI</li>
+<li>Responsive design</li>
+<li>Creative effects</li>
+</ul>
+<b>Tech:</b> HTML, CSS, JavaScript
+</div>
+</div>
+
+<div class="modal" id="parking">
+<div class="modal-content">
+<span class="close" onclick="closeModal('parking')">&times;</span>
+<h2>🚗 Smart Car Parking Slot Detection</h2>
+<ul>
+<li>Real-time slot detection</li>
+<li>Computer vision</li>
+</ul>
+<b>Tech:</b> Python, OpenCV
+</div>
+</div>
+
+<div class="modal" id="agri">
+<div class="modal-content">
+<span class="close" onclick="closeModal('agri')">&times;</span>
+<h2>🌾 SmartAgriSense</h2>
+<ul>
+<li>Crop monitoring</li>
+<li>Smart recommendations</li>
+</ul>
+<b>Tech:</b> Python, ML
+</div>
+</div>
+
+<div class="modal" id="stroke">
+<div class="modal-content">
+<span class="close" onclick="closeModal('stroke')">&times;</span>
+<h2>🧠 Heart Stroke Prediction</h2>
+<ul>
+<li>Medical data analysis</li>
+<li>Risk prediction</li>
+</ul>
+<b>Tech:</b> Python, Machine Learning
+</div>
+</div>
+
+<script>
+function openModal(id){
+    document.getElementById(id).style.display="flex";
+}
+function closeModal(id){
+    document.getElementById(id).style.display="none";
+}
+
+// Hamburger Menu Toggle
+function toggleMenu(){
+    document.getElementById('nav-links').classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
